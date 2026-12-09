@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATARAXIA 04 · Freshers' Welcome Party 2k26</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{--bg:#070b14;--card:#0f1726;--ink:#f6f3ee;--mute:#8d99ad;--gold:#f5b544;--line:#1f2a3d;--field:#080d17}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#16294a 0%,#0b1220 45%,#070b14 100%) fixed;color:var(--ink);min-height:100vh;overflow-x:hidden}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;align-items:center;gap:14px;padding:30px 20px 0;max-width:560px;margin:0 auto;overflow:hidden;white-space:nowrap}
+.topbar b{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.topbar span{color:var(--mute);font-size:13px}
+.eyebrow{color:var(--gold);font-size:18px;font-weight:500;margin:70px 0 14px}
+h1{font-size:46px;line-height:1.08;font-weight:800;letter-spacing:-1.5px}
+.lead{color:var(--mute);font-size:19px;line-height:1.65;margin:26px 0 34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:30px 26px;margin-bottom:26px}
+label,.lbl{display:block;font-size:19px;margin:0 0 12px;font-weight:500}
+.field{margin-bottom:26px}
+input[type=text],select,.inp{width:100%;background:var(--field);border:1px solid var(--line);color:var(--ink);padding:20px 22px;border-radius:20px;font:inherit;font-size:19px;outline:0}
+input.light{background:#e8eefc;color:#0b1220}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{flex:1;min-width:90px;background:var(--field);border:1px solid var(--line);color:var(--ink);padding:18px 10px;border-radius:20px;font:inherit;font-size:18px;font-weight:500;cursor:pointer;text-align:center}
+.chip.on{background:var(--gold);color:#101010;border-color:var(--gold);font-weight:700}
+.hint{color:var(--mute);font-size:15px;padding:6px 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:#111;border:0;border-radius:20px;padding:19px 26px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;width:100%}
+.btn.soft{background:#fbd388;width:auto}
+.btn.ghost{background:#1a2438;color:var(--ink);font-weight:600}
+.btn:active{transform:scale(.98)}
+.err{color:#ff8b8b;font-size:15px;margin:-12px 0 18px;min-height:0}
+.hidden{display:none!important}
+.sec-tag{color:var(--gold);font-size:17px;margin-bottom:10px}
+h2{font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.8px;margin-bottom:12px}
+.sub{color:var(--mute);font-size:17px;line-height:1.6;margin-bottom:26px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal .box{background:#0f1726;border:1px solid #3a3322;border-radius:30px;padding:30px;max-width:520px;width:100%;position:relative}
+.ico{width:64px;height:64px;border-radius:18px;background:#2a2619;border:1px solid #4a4128;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:26px}
+.modal .x{position:absolute;right:26px;top:26px;background:none;border:0;color:var(--mute);font-size:30px;cursor:pointer}
+.modal .meta{color:var(--gold);font-size:15px;line-height:1.8}
+.modal h3{font-size:36px;line-height:1.12;margin:12px 0 18px;font-weight:800;letter-spacing:-1px}
+.modal p{color:#aab4c5;font-size:18px;line-height:1.65;margin-bottom:26px}
+/* pass */
+canvas#pass{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
+.row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.row .btn{flex:1}
+/* wheel */
+.wheelwrap{position:relative;width:min(340px,100%);margin:20px auto 10px}
+.pointer{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:28px solid var(--gold);z-index:2}
+#wheel{width:100%;transition:transform 4.2s cubic-bezier(.12,.7,.1,1)}
+.active{text-align:center;margin:26px 0 18px}
+.active small{color:var(--mute);font-size:19px}
+.active div{color:var(--gold);font-size:38px;font-weight:800;letter-spacing:-1px;margin-top:6px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+/* poll */
+.opt{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin-bottom:14px;cursor:pointer;width:100%;color:var(--ink);font:inherit;text-align:left}
+.opt .bar{position:absolute;left:0;top:0;bottom:0;background:rgba(245,181,68,.13);transition:width .5s}
+.opt .t{position:relative}.opt .t b{display:block;font-size:21px;font-weight:600}.opt .t span{color:var(--mute);font-size:16px}
+.opt .pc{position:relative;color:var(--gold);font-size:22px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.opt.me{border-color:var(--gold)}
+.queue{list-style:none;margin-top:10px}
+.queue li{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.queue li .s b{font-weight:600}.queue li .s span{color:var(--mute)}.queue li .by{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38%}
+/* lineup */
+.day h2{margin-bottom:16px}
+.gal{display:grid;gap:18px;margin:26px 0}
+.gal img,.gal .ph{width:100%;border-radius:26px;border:1px solid var(--line);display:block;object-fit:cover;aspect-ratio:4/3}
+.ph{background:linear-gradient(135deg,#16294a,#0b1220);display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.item{border-top:1px solid var(--line);padding:34px 0}
+.item .tm{color:var(--gold);font-size:19px;margin-bottom:18px}.item .tm span{color:var(--mute);margin-left:14px}
+.item h4{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-bottom:14px}
+.item p{color:var(--mute);font-size:19px;line-height:1.6}
+.dj{position:relative;border-radius:30px;overflow:hidden;height:340px;border:1px solid var(--line);background:radial-gradient(circle at 50% 100%,#f5b544 0%,#7a3b10 25%,#1a0d05 70%);display:flex;align-items:flex-end;justify-content:space-between;padding:26px;margin-top:10px}
+.dj h5{font-size:28px;font-weight:800;max-width:60%}.dj span{color:var(--gold);font-size:18px;text-align:right}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:50px 20px 60px;text-align:center;color:var(--mute);font-size:19px}
+footer .l{display:flex;gap:26px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:26px}
+footer b{color:var(--ink)}
+footer button{background:none;border:0;color:var(--ink);font:inherit;font-size:19px;cursor:pointer;margin-bottom:28px}
+footer a{color:var(--ink);text-decoration:none;display:inline-flex;gap:10px;align-items:center}
+footer a svg{color:var(--gold)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="topbar"><b>ATARAXIA 04</b><span class="mono">19th Dec 2026 · 9:00 AM · Rajarshi Townhall</span></div>
+
+<!-- GATE -->
+<section id="gate" class="wrap">
+  <div class="eyebrow">Fresher's Welcome Party 2k26 &nbsp;·&nbsp; Check-In</div>
+  <h1>Unlock Your Freshers' Party Invitation</h1>
+  <p class="lead">Enter your name and choose your designation below to receive your personal welcome and invitation pass.</p>
+  <form class="card" id="form" autocomplete="off">
+    <div class="field"><label for="name">Full Name</label><input class="light" type="text" id="name" placeholder="Your full name"></div>
+    <div class="field"><span class="lbl">Designation</span>
+      <div class="chips" id="desig"><button type="button" class="chip on" data-v="Students">Students</button><button type="button" class="chip" data-v="Professor">Professor</button><button type="button" class="chip" data-v="Others">Others</button></div></div>
+    <div id="stuOnly">
+      <div class="field"><label for="roll">Roll Number</label><input type="text" id="roll" inputmode="numeric" class="mono" placeholder="e.g. 243800235"></div>
+      <div class="field"><span class="lbl">Course</span>
+        <div class="chips" id="course"><button type="button" class="chip" data-v="B. Pharm">B. Pharm</button><button type="button" class="chip" data-v="D. Pharm">D. Pharm</button></div></div>
+      <div class="field"><span class="lbl">Semester / Year</span>
+        <div class="chips" id="year"><div class="hint inp" style="border-style:solid">Select B. Pharm or D. Pharm above to choose your year.</div></div></div>
+    </div>
+    <div class="err" id="err"></div>
+    <button class="btn" type="submit">Unlock My Invitation</button>
+  </form>
+</section>
+
+<!-- MODAL -->
+<div class="modal hidden" id="modal">
+  <div class="box">
+    <button class="x" id="mx">×</button>
+    <div class="ico">🎉</div>
+    <div class="meta mono" id="mMeta"></div>
+    <h3 id="mH"></h3>
+    <p>Your seniors have rolled out the red carpet at Rajarshi Townhall. Your personalized invitation, official program banner, and downloadable VIP pass are unlocked right below.</p>
+    <button class="btn" id="mGo">Open My Invitation →</button>
+  </div>
+</div>
+
+<!-- APP -->
+<main id="app" class="wrap hidden">
+  <div style="height:36px"></div>
+  <div class="card" id="invite">
+    <div class="sec-tag mono">Your Invitation</div>
+    <h2>Your VIP Pass</h2>
+    <p class="sub">Show this pass (or its QR) at the entrance. Download it as a PNG and share it with friends.</p>
+    <canvas id="pass" width="1200" height="675"></canvas>
+    <div class="row">
+      <button class="btn" id="dl">⬇ Download PNG Pass</button>
+      <button class="btn ghost" id="share">Share Website</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-tag mono">01. Interactive Icebreaker</div>
+    <h2>Spin for Your Party Title</h2>
+    <p class="sub">Spin the wheel to customize your pass title anytime. Your selected title updates directly on your downloadable invitation pass.</p>
+    <div class="wheelwrap"><div class="pointer"></div><svg id="wheel" viewBox="-200 -200 400 400"></svg></div>
+    <div class="active"><small>Your Active Pass Title</small><div id="activeTitle"></div></div>
+    <div style="text-align:center"><button class="btn soft" id="spin">⟳ Spin for My Title</button></div>
+    <hr><p class="hint">Tip: Spin as many times as you like before downloading your PNG pass.</p>
+  </div>
+
+  <div class="card">
+    <div class="sec-tag mono">02. Crowd Soundtrack</div>
+    <h2>Vote the Vibe &amp; Request a Track</h2>
+    <p class="sub">Shape the DJ's setlist for Freshers' Night and drop a song request for your batch.</p>
+    <div id="poll"></div><hr>
+    <div class="field"><input type="text" id="song" placeholder="Song title..."></div>
+    <div class="field"><input type="text" id="artist" placeholder="Artist (optional)"></div>
+    <button class="btn ghost" id="addSong">＋ Add Song</button>
+    <p class="hint" style="margin-top:22px;font-size:17px">♪ Recent DJ Queue Requests</p>
+    <ul class="queue" id="queue"></ul>
+  </div>
+
+  <section class="day">
+    <div class="sec-tag mono" style="margin-top:50px">Day Lineup · Dec 19, 2026</div>
+    <h2 style="font-size:40px">What Awaits You at Rajarshi Townhall</h2>
+    <p class="sub" style="font-size:19px">Starting promptly at 9:00 AM, every segment is designed to help your batch connect, celebrate, and make memories together.</p>
+    <div class="gal" id="gal"></div>
+    <div class="item"><div class="tm mono">01. <span>9:00 AM</span></div><h4>Red Carpet &amp; Polaroid Wall</h4><p>Arrive at Rajarshi Townhall in your sharpest party fit, check in with your VIP pass, and grab instant group polaroids at the entrance wall.</p></div>
+    <div class="item"><div class="tm mono">02. <span>10:30 AM</span></div><h4>Freshers' Talent Showcase</h4><p>Live acoustic sets, flash choreography, and energetic batch introductions celebrating the newest faces on campus.</p></div>
+    <div class="item"><div class="tm mono">03. <span>12:30 PM</span></div><h4>Mr. &amp; Ms. Fresher Finale</h4><p>Quick-wit Q&amp;A rounds, stage games, and the official crowning of the ATARAXIA 04 Freshers' titleholders.</p></div>
+    <div class="item"><div class="tm mono">04. <span>2:00 PM</span></div><h4>DJ Takeover</h4><p>Our headline DJ floor spinning your voted party tracks to keep the celebration going.</p></div>
+    <div class="dj"><h5>DJ Takeover · Rajarshi Townhall</h5><span class="mono">2:00 PM<br>Onwards</span></div>
+  </section>
+</main>
+
+<footer>
+  <div class="l" id="fl"><b>ATARAXIA 04</b><span id="fg"></span></div>
+  <button id="switch" class="hidden">⟲ Switch Guest</button><br>
+  <a href="https://www.instagram.com/_am.1tt?knvt=aThkMnB2cW45aWQ3" target="_blank" rel="noopener">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+    Developed by Amit Ghosh</a>
+</footer>
+
+<script>
+/* ================= CONFIG (edit these) ================= */
+const EVENT = {brand:'ATARAXIA 04', name:"Fresher's Welcome Party 2k26", date:'19th December 2026', time:'9:00 AM', venue:'Rajarshi Townhall'};
+const STRICT_LIST = true; // true = students must match name + roll in the list below
+const STUDENTS = [
+  {name:'Rajdip Das', roll:'243800214'},
+  {name:'Amit Ghosh', roll:'243800235'},
+  {name:'Tanmoy Debanth', roll:'243800237'},
+  {name:'Sayan Deb', roll:'243800228'},
+  {name:'Angad Sarkar', roll:'243800229'},
+];
+const GALLERY = []; // add photo URLs/paths here later, e.g. 'photos/1.jpg'
+const TITLES = ['Backstage Rockstar','Chill Guy','Golden Hour','Dance Floor','Lethargic','Grout Man','Aesthetic Person','Midnight Memer'];
+const VIBES = [['Bollywood & Desi Beats','High Energy',70],['EDM & Bass Drop','DJ Set',58],['90s & 2000s Throwbacks','Sing-Along',40],['Indie & Acoustic Jam','Live Band',32]];
+const SEED_SONGS = [['Ilahi','Arijit Singh','Senior Organizing Team'],['Blinding Lights','The Weeknd','DJ Booth Pick'],['Kala Chashma','Amar Arshi & Badshah','Cultural Committee']];
+/* ======================================================== */
+const $=s=>document.querySelector(s);
+const L={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let desig='Students',course='',year='',guest=L.get('atx_guest',null);
+
+/* ---- form ---- */
+function chipGroup(sel,cb){document.querySelectorAll(sel+' .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll(sel+' .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v)})}
+chipGroup('#desig',v=>{desig=v;$('#stuOnly').classList.toggle('hidden',v!=='Students')});
+function setCourse(v){course=v;year='';const n=v==='B. Pharm'?4:2;const box=$('#year');box.innerHTML='';
+  for(let i=1;i<=n;i++){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.v=i;b.textContent=['1st','2nd','3rd','4th'][i-1]+' year';box.appendChild(b)}
+  chipGroup('#year',x=>year=x)}
+document.querySelectorAll('#course .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#course .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');setCourse(b.dataset.v)});
+
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function defaultTitle(g){if(g.designation==='Professor')return 'Honoured Guest';if(g.designation==='Others')return 'Special Guest';return g.year>=3?'VIP Senior':g.year==2?'Junior Icon':'Fresher Star'}
+const ord=n=>['1st','2nd','3rd','4th'][n-1];
+function err(m){$('#err').textContent=m}
+
+$('#form').onsubmit=e=>{e.preventDefault();err('');
+  const name=$('#name').value.trim().replace(/\s+/g,' ');
+  if(name.length<3)return err('Please enter your full name.');
+  let g={name,designation:desig};
+  if(desig==='Students'){
+    const roll=$('#roll').value.trim();
+    if(!/^\d{6,12}$/.test(roll))return err('Enter a valid roll number (digits only).');
+    if(!course)return err('Please choose your course.');
+    if(!year)return err('Please choose your year.');
+    if(STRICT_LIST){const m=STUDENTS.find(s=>s.roll===roll);
+      if(!m)return err('Roll number not found in the student list.');
+      if(m.name.toLowerCase().replace(/\s+/g,'')!==name.toLowerCase().replace(/\s+/g,''))return err('Name does not match this roll number.')}
+    g={...g,name:(STUDENTS.find(s=>s.roll===roll)||{name}).name,roll,course,year:+year};
+  }
+  g.pass='FR-04-'+String(1000+hash(g.name+(g.roll||g.designation))%9000);
+  g.title=defaultTitle(g);
+  guest=g;L.set('atx_guest',g);
+  const meta=(g.roll?`Roll No. ${g.roll}  ·  `:'')+`Pass ${g.pass}`+(g.course?`\n${g.course} · ${ord(g.year)} year`:`\n${g.designation}`);
+  $('#mMeta').innerHTML=meta.replace('\n','<br>');
+  $('#mH').textContent=`Welcome to ${EVENT.name}, ${g.name}!`;
+  $('#modal').classList.remove('hidden');confetti();
+};
+$('#mx').onclick=()=>$('#modal').classList.add('hidden');
+$('#mGo').onclick=()=>{$('#modal').classList.add('hidden');showApp(true)};
+$('#switch').onclick=()=>{localStorage.removeItem('atx_guest');guest=null;$('#app').classList.add('hidden');$('#gate').classList.remove('hidden');$('#switch').classList.add('hidden');$('#fg').textContent='';scrollTo(0,0)};
+
+function showApp(scroll){
+  $('#gate').classList.add('hidden');$('#app').classList.remove('hidden');$('#switch').classList.remove('hidden');
+  $('#fg').textContent=`${guest.name}, You are invited`;
+  $('#activeTitle').textContent=guest.title;drawPass();
+  if(scroll)$('#invite').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---- pass canvas ---- */
+function qrMatrix(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q}catch(e){return null}}
+async function drawPass(){
+  try{await Promise.all([document.fonts.load('800 80px "Plus Jakarta Sans"'),document.fonts.load('500 28px "Plus Jakarta Sans"'),document.fonts.load('700 40px "JetBrains Mono"')])}catch(e){}
+  const c=$('#pass'),x=c.getContext('2d'),W=1200,H=675,G='#f5b544',F='"Plus Jakarta Sans",sans-serif',M='"JetBrains Mono",monospace';
+  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#16294a');bg.addColorStop(.5,'#0f1726');bg.addColorStop(1,'#0b1220');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  const rg=x.createRadialGradient(1000,120,0,1000,120,360);rg.addColorStop(0,'rgba(60,90,150,.35)');rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(245,181,68,.55)';x.lineWidth=2;x.strokeRect(28,28,W-56,H-56);
+  x.strokeStyle='rgba(255,255,255,.18)';x.setLineDash([8,10]);x.beginPath();x.moveTo(860,56);x.lineTo(860,620);x.stroke();x.setLineDash([]);
+  const cols=['#c9923a','#6f9bd1'];for(let i=0;i<9;i++){x.save();x.translate(640+i*22+(i*37%60),70+(i*53%80));x.rotate(i);x.fillStyle=cols[i%2];x.fillRect(0,0,12,6);x.restore()}
+  const T=(t,px,py,font,col,al)=>{x.font=font;x.fillStyle=col;x.textAlign=al||'left';x.fillText(t,px,py)};
+  T(`${EVENT.brand.toUpperCase()}  ·  ${EVENT.name.toUpperCase()}`,72,92,`600 20px ${F}`,G);
+  let fs=64;x.font=`800 ${fs}px ${F}`;while(x.measureText(guest.name).width>720&&fs>34){fs-=2;x.font=`800 ${fs}px ${F}`}
+  T(guest.name,72,200,`800 ${fs}px ${F}`,'#fff');
+  T('You are invited',72,252,`700 34px ${F}`,G);
+  const lab=(t,px,py)=>T(t,px,py,`500 17px ${F}`,'#8d99ad');
+  lab(guest.roll?'ROLL NUMBER & COURSE':'DESIGNATION',72,345);
+  T(guest.roll||guest.designation,72,382,`700 26px ${M}`,'#fff');
+  if(guest.course)T(`${guest.course} · ${ord(guest.year)} year`,72,412,`500 20px ${F}`,'#c9d1de');
+  lab('FRESHERS TITLE',390,345);T(guest.title,390,382,`700 26px ${F}`,'#fff');
+  lab('DATE & TIME',72,467);T(EVENT.date,72,504,`600 26px ${F}`,'#fff');T(EVENT.time,72,534,`500 22px ${F}`,'#fff');
+  lab('VENUE',390,467);T(EVENT.venue,390,504,`600 26px ${F}`,'#fff');
+  T('Dev: Amit Ghosh',72,598,`700 20px ${F}`,'#ffd23f');
+  lab('PASS ID',908,120);T(guest.pass,908,160,`700 32px ${M}`,G);
+  // QR
+  const q=qrMatrix(`${EVENT.brand}|${guest.pass}|${guest.name}|${guest.roll||guest.designation}|${EVENT.date}|${EVENT.venue}`);
+  const bx=908,by=215,S=196;x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(bx-8,by-8,S+16,S+16,10):x.rect(bx-8,by-8,S+16,S+16);x.fill();
+  if(q){const n=q.getModuleCount(),m=S/n;x.fillStyle='#0b1220';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(bx+k*m,by+r*m,Math.ceil(m),Math.ceil(m))}
+  T('ADMIT ONE VIP GUEST',908,470,`500 17px ${F}`,'#a7b1c2');
+  T('DOORS OPEN 9:00 AM',912,505,`500 16px ${M}`,'#d5dbe6');
+}
+$('#dl').onclick=async()=>{await drawPass();const a=document.createElement('a');a.download=`ATARAXIA04-Pass-${guest.name.replace(/\s+/g,'_')}.png`;a.href=$('#pass').toDataURL('image/png');a.click()};
+$('#share').onclick=async()=>{const d={title:EVENT.brand,text:`I'm invited to ${EVENT.name}! Get your pass:`,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);alert('Link copied!')}catch(e){prompt('Copy link:',location.href)}}};
+
+/* ---- wheel ---- */
+const N=TITLES.length,SEG=360/N;let rot=0,spinning=false;
+(function(){const w=$('#wheel');let s='<circle r="196" fill="#0b1220" stroke="#8a6b30" stroke-width="5"/>';
+  const pt=(a,r)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)];
+  for(let i=0;i<N;i++){const a0=i*SEG-SEG/2,a1=i*SEG+SEG/2,[x0,y0]=pt(a0,194),[x1,y1]=pt(a1,194);
+    s+=`<path d="M0 0L${x0} ${y0}A194 194 0 0 1 ${x1} ${y1}Z" fill="${i%2?'#0b1220':'#14203b'}" stroke="#8a6b30" stroke-width="1.5"/>`;
+    s+=`<text transform="rotate(${i*SEG}) translate(0,-100)" fill="#fff" font-size="15" font-weight="600" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">${TITLES[i]}</text>`}
+  s+='<circle r="34" fill="#f5b544"/><circle r="14" fill="#0b1220"/>';w.innerHTML=s})();
+$('#spin').onclick=()=>{if(spinning)return;spinning=true;const idx=Math.floor(Math.random()*N);
+  // rotation R shows segment i at the top when R ≡ -i*SEG (mod 360)
+  const base=Math.ceil(rot/360)*360+360*5;rot=base-idx*SEG+(Math.random()*SEG*.6-SEG*.3);
+  $('#wheel').style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{const a=((-rot%360)+360)%360;const i=Math.round(a/SEG)%N;guest.title=TITLES[i];L.set('atx_guest',guest);$('#activeTitle').textContent=guest.title;drawPass();spinning=false;confetti(60)},4300)};
+
+/* ---- poll & songs ---- */
+let votes=L.get('atx_votes',VIBES.map(v=>v[2])),mine=L.get('atx_myvote',-1);
+function renderPoll(){const tot=votes.reduce((a,b)=>a+b,0);$('#poll').innerHTML=VIBES.map((v,i)=>{const p=Math.round(votes[i]/tot*100);return `<button class="opt ${mine===i?'me':''}" data-i="${i}"><div class="bar" style="width:${p}%"></div><div class="t"><b>${v[0]}</b><span>${v[1]}</span></div><div class="pc">${p}%</div></button>`}).join('');
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(mine===i)return;if(mine>=0)votes[mine]--;votes[i]++;mine=i;L.set('atx_votes',votes);L.set('atx_myvote',mine);renderPoll()})}
+let songs=L.get('atx_songs',SEED_SONGS);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderSongs(){$('#queue').innerHTML=songs.slice(0,8).map(s=>`<li><div class="s"><b>${esc(s[0])}</b>${s[1]?` <span>· ${esc(s[1])}</span>`:''}</div><div class="by">${esc(s[2])}</div></li>`).join('')}
+$('#addSong').onclick=()=>{const t=$('#song').value.trim();if(!t)return;songs.unshift([t,$('#artist').value.trim(),guest?guest.name:'Guest']);L.set('atx_songs',songs);$('#song').value='';$('#artist').value='';renderSongs()};
+renderPoll();renderSongs();
+
+/* ---- gallery ---- */
+$('#gal').innerHTML=GALLERY.map(u=>`<img src="${u}" alt="">`).join('');
+if(!GALLERY.length)$('#gal').classList.add('hidden');
+
+/* ---- confetti ---- */
+function confetti(n=140){const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#f5b544','#6f9bd1','#fff','#e0645c','#5cc8a0'];
+  const P=Array.from({length:n},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:Math.random()*4-2,vy:2+Math.random()*4,r:Math.random()*6,s:4+Math.random()*6,c:cols[Math.random()*5|0]}));
+  let f=0;(function t(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(0,0,p.s,p.s*.5);x.restore()});if(++f<200)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})()}
+
+if(guest)showApp(false);
+</script>
+</body>
+</html>
